@@ -7,11 +7,10 @@ import { Offer, Project, Step } from './models';
  */
 @Injectable({ providedIn: 'root' })
 export class PortfolioDataService {
-  // À REMPLACER par tes vraies coordonnées
   readonly contact = {
     name: 'Chems',
-    email: 'TON-EMAIL@exemple.fr',
-    phone: '06 00 00 00 00',
+    email: 'benaomarchemseddine@gmail.com',
+    phone: '06 58 15 61 97',
   };
 
   readonly offers: Offer[] = [
