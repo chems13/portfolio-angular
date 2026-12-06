@@ -15,6 +15,8 @@ export interface Project {
   gradient: string;
   /** Route Angular vers la démo, ou null si pas de démo en ligne. */
   link: string | null;
+  /** Lien vers un site externe (GitHub...), ouvert dans un nouvel onglet. */
+  externalUrl?: string;
   linkText: string;
 }
 

@@ -53,6 +53,8 @@
               <p>{{ project.description }}</p>
               @if (project.link) {
                 <a class="more" [routerLink]="project.link">{{ project.linkText }}</a>
+              } @else if (project.externalUrl) {
+                <a class="more" [href]="project.externalUrl" target="_blank" rel="noopener">{{ project.linkText }}</a>
               } @else {
                 <span class="more muted">{{ project.linkText }}</span>
               }

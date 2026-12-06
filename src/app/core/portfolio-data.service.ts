@@ -72,7 +72,8 @@ export class PortfolioDataService {
       thumbText: 'Angular',
       gradient: 'linear-gradient(135deg,#1d2f6f,#4f8cff)',
       link: null,
-      linkText: 'Code sur GitHub (bientôt)',
+      externalUrl: 'https://github.com/chems13/portfolio-angular',
+      linkText: 'Voir le code sur GitHub →',
     },
   ];
 
