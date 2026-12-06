@@ -1,0 +1,38 @@
+@if (sent()) {
+  <div class="success">
+    ✅ Votre messagerie s'est ouverte avec votre demande pré-remplie. Il ne reste plus qu'à l'envoyer !
+    <button type="button" class="btn btn-ghost" (click)="sent.set(false)">Nouvelle demande</button>
+  </div>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row">
+      <label>
+        Nom
+        <input formControlName="name" placeholder="Votre nom" autocomplete="name">
+        @if (showError('name')) { <small>Indiquez votre nom (2 caractères minimum).</small> }
+      </label>
+      <label>
+        E-mail
+        <input formControlName="email" type="email" placeholder="vous@exemple.fr" autocomplete="email">
+        @if (showError('email')) { <small>Adresse e-mail invalide.</small> }
+      </label>
+    </div>
+
+    <label>
+      Votre besoin
+      <select formControlName="need">
+        @for (need of needs; track need) {
+          <option [value]="need">{{ need }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Message
+      <textarea formControlName="message" rows="5" placeholder="Décrivez votre projet en quelques lignes"></textarea>
+      @if (showError('message')) { <small>Décrivez votre besoin (10 caractères minimum).</small> }
+    </label>
+
+    <button type="submit" class="btn btn-main">Envoyer ma demande</button>
+  </form>
+}

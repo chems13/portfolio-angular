@@ -1,0 +1,29 @@
+/* Styles globaux : couleurs du portfolio et classes réutilisées partout */
+:root {
+  --bg: #0f1115;
+  --bg2: #161a21;
+  --card: #1c212b;
+  --line: #2a303c;
+  --txt: #e9ecf1;
+  --muted: #9aa3b2;
+  --accent: #4f8cff;
+  --accent2: #22c39a;
+  --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+.btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; transition: .2s; cursor: pointer; border: 0; font: inherit; font-weight: 600; }
+.btn-main { background: var(--accent); color: #fff; }
+.btn-main:hover { background: #3b78ee; }
+.btn-main:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ghost { border: 1px solid var(--line); background: transparent; color: var(--txt); }
+.btn-ghost:hover { border-color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }

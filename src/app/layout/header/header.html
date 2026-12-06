@@ -1,0 +1,18 @@
+<header>
+  <nav class="wrap">
+    <a routerLink="/" class="logo">Chems<span>.dev</span></a>
+
+    <div class="links" [class.open]="menuOpen()">
+      @for (link of links; track link.fragment) {
+        <a routerLink="/" [fragment]="link.fragment" (click)="closeMenu()">{{ link.label }}</a>
+      }
+    </div>
+
+    <div class="actions">
+      <a routerLink="/" fragment="contact" class="btn btn-main">Devis gratuit</a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" (click)="toggleMenu()">
+        {{ menuOpen() ? '✕' : '☰' }}
+      </button>
+    </div>
+  </nav>
+</header>

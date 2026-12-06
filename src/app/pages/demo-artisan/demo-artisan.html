@@ -1,0 +1,58 @@
+<div class="demo">Site de démonstration réalisé par Chems · <a routerLink="/" fragment="realisations">← Retour au portfolio</a></div>
+<div class="urgent">🚨 Urgence fuite d'eau 7j/7 : <a [href]="'tel:' + phone.replaceAll(' ', '')">{{ phone }}</a></div>
+
+<header>
+  <div class="logo">Martin<span>Plomberie</span></div>
+  <a class="tel" [href]="'tel:' + phone.replaceAll(' ', '')">📞 {{ phone }}</a>
+</header>
+
+<div class="hero">
+  <div class="in">
+    <div>
+      <h1>Votre plombier chauffagiste de confiance</h1>
+      <p>Dépannage, installation et rénovation. Intervention rapide, devis gratuit et prix annoncé avant travaux.</p>
+      <ul class="checks">
+        <li>✅ Intervention en moins de 2 h pour les urgences</li>
+        <li>✅ Devis gratuit et sans engagement</li>
+        <li>✅ Travail garanti</li>
+      </ul>
+    </div>
+
+    <div class="form-box">
+      @if (sent()) {
+        <h3>Merci !</h3>
+        <p>Demande envoyée (démo). Vous serez rappelé rapidement.</p>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <h3>Demande de devis gratuit</h3>
+          <input formControlName="name" placeholder="Votre nom">
+          <input formControlName="phone" type="tel" placeholder="Votre téléphone">
+          @if (form.controls.phone.invalid && form.controls.phone.touched) {
+            <small>Numéro de téléphone invalide.</small>
+          }
+          <select formControlName="type">
+            @for (t of requestTypes; track t) { <option [value]="t">{{ t }}</option> }
+          </select>
+          <textarea formControlName="details" rows="3" placeholder="Décrivez votre besoin"></textarea>
+          <button type="submit">Être rappelé</button>
+        </form>
+      }
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>Nos services</h2>
+  <div class="grid">
+    @for (s of services; track s.title) {
+      <div class="svc"><div class="i">{{ s.icon }}</div><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+    }
+  </div>
+</section>
+
+<section class="zone">
+  <h2>Zone d'intervention</h2>
+  <p>Ville et communes voisines dans un rayon de 25 km. Déplacement offert pour tout devis accepté.</p>
+</section>
+
+<footer>© Martin Plomberie — entreprise fictive, site de démonstration</footer>

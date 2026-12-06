@@ -1,0 +1,46 @@
+<div class="demo">Site de démonstration réalisé par Chems · <a routerLink="/" fragment="realisations">← Retour au portfolio</a></div>
+
+<div class="hero">
+  <div>
+    <h1>Le Petit Comptoir</h1>
+    <p>Bistrot de quartier · Cuisine maison et produits du marché</p>
+    <a class="btn" routerLink="/demos/restaurant" fragment="infos">📞 Réserver une table</a>
+    <a class="btn alt" routerLink="/demos/restaurant" fragment="carte">Voir la carte</a>
+  </div>
+</div>
+
+<section id="carte">
+  <h2>La carte</h2>
+  <div class="orn">— ✦ —</div>
+  <div class="menu">
+    @for (column of columns; track $index) {
+      <div>
+        @for (section of column; track section.title) {
+          <h3>{{ section.title }}</h3>
+          @for (dish of section.dishes; track dish.name) {
+            <div class="item">
+              <span>
+                {{ dish.name }}
+                @if (dish.detail) { <small>{{ dish.detail }}</small> }
+              </span>
+              <span>{{ dish.price }} €</span>
+            </div>
+          }
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<section id="infos">
+  <h2>Nous trouver</h2>
+  <div class="orn">— ✦ —</div>
+  <div class="info">
+    <div><h3>🕒 Horaires</h3><p>Mar – Sam<br>12h – 14h30 · 19h – 22h30<br>Fermé dim. & lun.</p></div>
+    <div><h3>📍 Adresse</h3><p>12 rue de l'Exemple<br>75000 Ville</p></div>
+    <div><h3>📞 Réservation</h3><p>{{ phone }}<br>Groupes bienvenus</p></div>
+  </div>
+</section>
+
+<footer>© Le Petit Comptoir — établissement fictif, site de démonstration</footer>
+<a class="call" [href]="'tel:' + phone.replaceAll(' ', '')">📞 Appeler</a>

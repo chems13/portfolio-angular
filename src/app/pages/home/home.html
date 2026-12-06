@@ -1,0 +1,111 @@
+<app-header />
+
+<main>
+  <!-- HERO -->
+  <div class="hero wrap">
+    <span class="tag">● Disponible pour de nouveaux projets</span>
+    <h1>Votre site web <em>professionnel</em>, en ligne en quelques jours.</h1>
+    <p class="lead">
+      Développeur web freelance, je crée des sites rapides et modernes pour les commerces, artisans et
+      indépendants, et je développe des applications Angular sur mesure.
+    </p>
+    <div class="cta">
+      <a routerLink="/" fragment="contact" class="btn btn-main">Demander un devis gratuit</a>
+      <a routerLink="/" fragment="realisations" class="btn btn-ghost">Voir des exemples</a>
+    </div>
+    <div class="proof">
+      <div><strong>48–72 h</strong><span>pour un site vitrine</span></div>
+      <div><strong>100 %</strong><span>adapté mobile</span></div>
+      <div><strong>Prix fixe</strong><span>annoncé avant de commencer</span></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="sub">Des offres claires, au prix fixe. Pas de mauvaise surprise.</p>
+      <div class="grid">
+        @for (offer of data.offers; track offer.title) {
+          <div class="card">
+            <div class="ico">{{ offer.icon }}</div>
+            <h3>{{ offer.title }}</h3>
+            <p>{{ offer.description }}</p>
+            <div class="price">{{ offer.price }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉALISATIONS -->
+  <section id="realisations">
+    <div class="wrap">
+      <h2>Exemples de réalisations</h2>
+      <p class="sub">Sites de démonstration réalisés pour illustrer ce que je peux faire pour votre activité.</p>
+      <div class="grid">
+        @for (project of data.projects; track project.title) {
+          <div class="card work">
+            <div class="thumb" [style.background]="project.gradient">{{ project.thumbText }}</div>
+            <div class="body">
+              <div class="label">{{ project.label }}</div>
+              <h3>{{ project.title }}</h3>
+              <p>{{ project.description }}</p>
+              @if (project.link) {
+                <a class="more" [routerLink]="project.link">{{ project.linkText }}</a>
+              } @else {
+                <span class="more muted">{{ project.linkText }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTHODE -->
+  <section id="methode">
+    <div class="wrap">
+      <h2>Comment ça se passe</h2>
+      <p class="sub">Simple et rapide, sans jargon.</p>
+      <div class="grid">
+        @for (step of data.steps; track step.title; let i = $index) {
+          <div class="card step">
+            <span class="num">{{ i + 1 }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGIES -->
+  <section>
+    <div class="wrap">
+      <h2>Technologies</h2>
+      <p class="sub">Des outils modernes pour des sites rapides et faciles à faire évoluer.</p>
+      <div class="stack">
+        @for (tech of data.stack; track tech) {
+          <span>{{ tech }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>Parlons de votre projet</h2>
+      <p class="sub">Devis gratuit et sans engagement. Je réponds en général dans la journée.</p>
+      <app-contact-form />
+      <p class="direct">
+        Ou directement :
+        <a [href]="'mailto:' + data.contact.email">{{ data.contact.email }}</a> ·
+        <a [href]="'tel:' + data.contact.phone.replaceAll(' ', '')">{{ data.contact.phone }}</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<app-footer />
